@@ -8,8 +8,8 @@ We entered all 3 tracks of the [UPAR Challenge 2027](https://github.com/speckean
 
 | Track | Task | Codabench | Metric | Our score | Our rank |
 |---|---|---|---|---|---|
-| T1 | Pedestrian Attribute Recognition (40 attributes) | [18180](https://www.codabench.org/competitions/18180/) | Challenge_Avg (mA + F1) | _TBD_ | _TBD_ |
-| T2 | Attribute-based Person Retrieval | [18196](https://www.codabench.org/competitions/18196/) | mADM | _TBD_ | _TBD_ |
+| T1 | Pedestrian Attribute Recognition (40 attributes) | [18180](https://www.codabench.org/competitions/18180/) | Challenge_Avg (mA + F1) | 0.7757 | 42 |
+| T2 | Attribute-based Person Retrieval | [18196](https://www.codabench.org/competitions/18196/) | mADM | 0.5763 | 36 |
 | T3 | 2D Human Pose Estimation | [18273](https://www.codabench.org/competitions/18273/) | COCO keypoint AP | _TBD_ | _TBD_ |
 
 ## Techniques
