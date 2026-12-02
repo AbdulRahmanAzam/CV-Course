@@ -1,7 +1,28 @@
-# Lab 06 (minimal)
+# Lab 06 - Hough Transform, SIFT, Wavelets
+
+## Files
+
+- [Lab06_Tasks.ipynb](Lab06_Tasks.ipynb)
+- [Lab 06 Tasks.pdf](Lab%2006%20Tasks.pdf)
+- [Lab 06 Manual.pdf](Lab%2006%20Manual.pdf)
+
+## Tasks
+
+1. Computer screen detection (Hough lines): find screens, mark ON / OFF / MISSING
+2. Asset tracking with SIFT: decide if each asset is present in the lab photo and box it
+3. Sensor anomaly detection with wavelets
+4. Object recognition in a video with SIFT (scale, rotation, partial occlusion)
+5. Panorama stitching with SIFT + homography
+6. Lane detection (Hough lines)
+7. Coin detection and counting (Hough circles)
+8. Smart security system (background subtraction, boundaries, alarm zone)
+
+The notebook runs all eight tasks on `real_images/`; the `task*.py` scripts are the standalone versions.
+
+## Running the scripts
 
 ```bash
-cd "Lab 6 Final"
+cd "Lab 6"
 python make_samples.py             # once: creates images/ (simple drawn test pictures)
 python task1_screen_detection.py   # ... up to task8
 ```
