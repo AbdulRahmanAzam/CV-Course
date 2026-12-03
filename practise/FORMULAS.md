@@ -58,3 +58,30 @@
 - YOLO label format: class xc yc w h, all values normalised to 0-1.
 - Few-shot terms: zero-shot uses 0 examples (text/attributes). One-shot uses 1 (Siamese network). Few-shot uses K examples (prototypes).
 - Pose keypoints: COCO 17, MediaPipe 33.
+
+## More concepts
+- Color models: OpenCV HSV ranges are H 0-179, S and V 0-255. Red hue wraps around (0-10 and 170-179). LAB: L is lightness, a is green-red, b is blue-yellow. YCrCb is used in JPEG and skin detection. CMY = 1 - RGB.
+- Interpolation: nearest is blocky, bilinear uses 4 neighbours, bicubic uses 16, INTER_AREA is best for shrinking.
+- Mapping: forward mapping leaves holes; backward (inverse) mapping does not.
+- Sampling sets spatial resolution. Quantization sets the number of gray levels (too few gives false contours).
+- Fourier: low-pass filters blur; high-pass filters keep edges; an ideal filter causes ringing; Gaussian does not. Convolution in space = multiplication in frequency. The DC component is at the centre after fftshift.
+- Butterworth filter: H = 1 / (1 + (D / D0)^(2n)).
+- Wavelets: one DWT level gives LL, LH, HL, HH, each half size. The CWT gives a time-frequency scalogram. Soft threshold: sign(c) * max(|c| - T, 0).
+- Pyramids: a Gaussian pyramid repeatedly blurs and downsamples by 2. A Laplacian level is G_i - up(G_i+1).
+- Morphology: hit-or-miss finds shapes. Boundary = A - erode(A). Top hat = A - open(A). Black hat = close(A) - A. Gradient = dilate - erode.
+- Region methods: region growing starts from a seed and a similarity rule. Split-and-merge uses a quadtree.
+- Clustering: mean shift needs no K. SLIC makes superpixels. GrabCut uses GMMs and graph cut. Snakes minimise internal + external energy.
+- Optical flow: Lucas-Kanade (sparse) assumes brightness constancy, small motion and that neighbouring pixels move together. Farneback is dense.
+- Background subtraction: MOG2 (Gaussian mixture per pixel), KNN, or simple frame differencing.
+- Template matching: TM_SQDIFF best = minimum; TM_CCOEFF_NORMED best = maximum. It is not scale or rotation invariant.
+- CNN building blocks: ReLU = max(0, x); softmax turns scores into probabilities; dropout and data augmentation fight overfitting; batch norm makes training stable; stride or pooling reduces size.
+- Receptive field grows with depth.
+- Transfer learning: freeze the backbone and train a new head (feature extraction), or also update some layers (fine-tuning).
+- Task types: classification gives a label; detection gives boxes + labels; semantic segmentation labels every pixel with a class; instance segmentation separates each object (Mask R-CNN = Faster R-CNN + mask branch + RoIAlign).
+- FPN uses multi-scale features (small objects).
+- SSD predicts from multiple feature maps with default boxes. YOLO splits the image into an S x S grid and predicts boxes + classes in one pass. RetinaNet = FPN + focal loss.
+- RPN (region proposal network): for each anchor, predicts an objectness score + box offsets (tx, ty, tw, th).
+- Box regression: tx = (x - xa) / wa, tw = log(w / wa).
+- Calibration: Zhang's method with a chessboard; findChessboardCorners takes INNER corners. Good calibration has reprojection error below 0.5 px. Intrinsics: fx, fy, cx, cy, skew. Extrinsics: R, t.
+- SfM pipeline: features, matching, geometric verification, incremental reconstruction / triangulation, bundle adjustment. MVS produces a dense cloud, then a mesh.
+- DIP steps: acquisition, enhancement, restoration, color, wavelets, compression, morphology, segmentation, representation and description, recognition.
